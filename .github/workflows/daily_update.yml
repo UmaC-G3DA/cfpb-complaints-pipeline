@@ -1,0 +1,28 @@
+# Step 3b-3: daily pipeline. Runs every day and can also be started by hand.
+name: Daily CFPB update
+
+on:
+  schedule:
+    - cron: "30 4 * * *"      # 04:30 UTC = 10:00 AM India time, every day
+  workflow_dispatch:
+
+concurrency:
+  group: cfpb-daily
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Pull last 15 days, merge, upload
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: ${{ vars.HF_REPO }}
+        run: python hf_daily_update.py
