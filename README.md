@@ -24,11 +24,11 @@ Full field description and read example: see the dataset card
 
 2. Merge by complaint_id: One row per complaint. If the ID already exists, the newest row replaces the old one (this is how updated company responses are captured); new IDs are added. No duplicates.
 
-3.Separate storage: Historical Parquet files are never rewritten. Daily rows go to api_updates/updates.parquet; analysis reads both through one combined view.
+3. Separate storage: Historical Parquet files are never rewritten. Daily rows go to api_updates/updates.parquet; analysis reads both through one combined view.
 
-4.Fail-safe: On any download or validation failure the job stops before uploading, so published data is never left half-updated.
+4. Fail-safe: On any download or validation failure the job stops before uploading, so published data is never left half-updated.
 
-5.Freshness marker: Each successful run writes status.json (last_run_utc, latest_complaint_date, api_update_rows, lookback_days) for the dashboard's "Last updated" label.
+5. Freshness marker: Each successful run writes status.json (last_run_utc, latest_complaint_date, api_update_rows, lookback_days) for the dashboard's "Last updated" label.
 
 # Repository contents
 
