@@ -19,6 +19,7 @@ Dataset: https://huggingface.co/datasets/Uma0727/cfpb-complaints
 Full field description and read example: see the dataset card
 
 # How the daily update works
+
 1. Lookback window: Each daily run re-pulls the last 15 days before the latest saved date, up to today. 15 days is how far back it looks, not how often it runs. CFPB publishes a complaint after the company responds or after 15 days, so recent days fill in late and responses can change.
 
 2. Merge by complaint_id: One row per complaint. If the ID already exists, the newest row replaces the old one (this is how updated company responses are captured); new IDs are added. No duplicates.
@@ -30,6 +31,7 @@ Full field description and read example: see the dataset card
 5.Freshness marker: Each successful run writes status.json (last_run_utc, latest_complaint_date, api_update_rows, lookback_days) for the dashboard's "Last updated" label.
 
 # Repository contents
+
 File	Purpose
 .github/workflows/daily_update.yml	Daily schedule (04:30 UTC) and manual trigger
 
