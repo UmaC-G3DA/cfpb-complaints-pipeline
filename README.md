@@ -47,7 +47,9 @@ One-time local setup (not run by the scheduler): convert the downloaded CFPB zip
 Create a public Hugging Face dataset and upload the history (complaints/year=YYYY/).
 
 In this repository open Settings, Secrets and variables, Actions:
+
 Secret HF_TOKEN: a Hugging Face token with write access to the dataset
+
 Variable HF_REPO: YOUR_HF_USERNAME/cfpb-complaints
 
 Run Actions, Daily CFPB update, Run workflow once to verify; afterwards it runs on schedule.
