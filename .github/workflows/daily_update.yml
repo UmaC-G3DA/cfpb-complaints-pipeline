@@ -1,9 +1,12 @@
-# Step 3b-3: daily pipeline. Runs every day and can also be started by hand.
+# Daily pipeline. Safe to run several times a day: the merge is by complaint_id.
 name: Daily CFPB update
 
 on:
   schedule:
-    - cron: "30 4 * * *"      # 04:30 UTC = 10:00 AM India time, every day
+    # Two runs a day (UTC). GitHub often delays or skips scheduled runs at busy minutes,
+    # so there are two chances, both at off-peak odd minutes.
+    - cron: "47 3 * * *"     # 09:17 AM India time
+    - cron: "23 10 * * *"    # 03:53 PM India time
   workflow_dispatch:
 
 concurrency:
@@ -15,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      - name: Show how this run started
+        run: echo "Trigger=${{ github.event_name }}  Time=$(date -u +%FT%TZ)"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
