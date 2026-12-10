@@ -33,7 +33,7 @@ Full field description and read example: see the dataset card
 # Repository contents
 
 File	Purpose
-.github/workflows/daily_update.yml	Daily schedule (04:30 UTC) and manual trigger
+.github/workflows/daily_update.yml	Daily schedule and manual trigger
 
 hf_daily_update.py	Orchestrator: download from Hugging Face, run the update, upload results
 
