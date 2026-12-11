@@ -20,7 +20,7 @@ Full field description and read example: see the dataset card
 
 # How the daily update works
 
-1. Lookback window: Each daily run re-pulls the last 15 days before the latest saved date, up to today. 15 days is how far back it looks, not how often it runs. CFPB publishes a complaint after the company responds or after 15 days, so recent days fill in late and responses can change.
+1. Lookback window:  Each daily run re-pulls the last 30 days (90 days on Sundays) up to today. This is how far back it looks, not how often it runs. The extended window helps capture late-published complaints and changes to existing complaint statuses. CFPB publishes a complaint after the company responds or after 15 days, so recent days fill in late and responses can change. 
 
 2. Merge by complaint_id: One row per complaint. If the ID already exists, the newest row replaces the old one (this is how updated company responses are captured); new IDs are added. No duplicates.
 
