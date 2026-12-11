@@ -35,7 +35,7 @@ from pathlib import Path
 import duckdb
 
 API = "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
-LOOKBACK_DAYS = 15
+LOOKBACK_DAYS =  90 if date.today().weekday() == 6 else 30
 ZIP_URL = "https://files.consumerfinance.gov/ccdb/complaints.csv.zip"
 HEADERS = {
     "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
