@@ -2,8 +2,8 @@
 
 LOGIC
 - Run this script ONCE EVERY DAY.
-- Each run uses a 15-DAY LOOKBACK WINDOW: it re-checks the 15 days before the
-  latest saved date, up to today. 15 days is how far back it looks, NOT how often it runs.
+- - Each run uses a LOOKBACK WINDOW: it re-checks the 30 days before the latest saved
+  date (60 days on Sundays), up to today. This is how far back it looks, NOT how often it runs.
   Reason: complaints can be published late and company responses can change.
 - One row per complaint_id. The newest downloaded row replaces the old one,
   so running twice never creates duplicates.
@@ -14,7 +14,7 @@ LOGIC
   server answers 403 to bare script requests.
 - If the API still refuses (HTTP 403/406), the script automatically falls back to
   CFPB's official full file (files.consumerfinance.gov/ccdb/complaints.csv.zip) and
-  keeps only the same 15-day window. The merge logic is identical.
+  keeps only the same lookback window. The merge logic is identical.
 
 Usage (same folder as step1_load_history.py):
   python step2_daily_api.py --test   (download one day only, save nothing)
@@ -35,7 +35,7 @@ from pathlib import Path
 import duckdb
 
 API = "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/"
-LOOKBACK_DAYS =  90 if date.today().weekday() == 6 else 30
+LOOKBACK_DAYS =  60 if date.today().weekday() == 6 else 30
 ZIP_URL = "https://files.consumerfinance.gov/ccdb/complaints.csv.zip"
 HEADERS = {
     "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
