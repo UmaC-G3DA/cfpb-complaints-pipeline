@@ -37,7 +37,7 @@ File	Purpose
 
 hf_daily_update.py	Orchestrator: download from Hugging Face, run the update, upload results
 
-step2_daily_api.py	API pull with browser-style headers, 15-day lookback, merge by ID, combined view; falls back to CFPB's full official file if the API is refused
+step2_daily_api.py	API pull with browser-style headers, lookback, merge by ID, combined view; falls back to CFPB's full official file if the API is refused
 
 requirements.txt	duckdb, huggingface_hub
 
