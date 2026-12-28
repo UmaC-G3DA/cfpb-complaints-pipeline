@@ -1,8 +1,8 @@
 """Step 3b-2: daily job run by GitHub Actions.
 
 1. Download from Hugging Face: the latest two years of history + the saved API updates.
-2. Run step2_daily_api.py logic: pull the LAST 15 DAYS from the CFPB API (15-day lookback
-   window, run daily) and merge by complaint_id (newest row wins, no duplicates).
+2. Run step2_daily_api.py logic: pull the lookback window from the CFPB API (30 days,
+   60 days on Sundays) and merge by complaint_id (newest row wins, no duplicates).
 3. Upload the updated api_updates file + status.json back to Hugging Face.
 If anything fails, the script stops BEFORE uploading, so the stored data stays as it was.
 
