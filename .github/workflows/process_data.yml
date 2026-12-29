@@ -1,0 +1,43 @@
+# Processing pipeline: starts after "Daily CFPB update" finishes (or by hand with "Run workflow").
+# Download -> clean -> features and metrics -> star schema -> upload.
+# The upload is the LAST step: if any step fails, the processed dataset on Hugging Face stays as it was.
+name: Process CFPB data
+
+on:
+  workflow_run:
+    workflows: ["Daily CFPB update"]      # must be exactly the name: line of daily_update.yml
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: cfpb-process
+  cancel-in-progress: false
+
+jobs:
+  process:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Show how this run started
+        run: echo "Trigger=${{ github.event_name }}  Time=$(date -u +%FT%TZ)"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install pandas pyarrow duckdb huggingface_hub numpy
+      - name: Download processed data and the recent raw data
+        env:
+          HF_REPO: ${{ vars.HF_REPO }}
+        run: python processing/download_inputs.py
+      - name: Clean the recent months
+        run: python processing/clean_complaints.py --mode recent
+      - name: Build features and company metrics
+        run: python processing/build_features.py --mode recent
+      - name: Build the star schema
+        run: python processing/build_dimensional_model.py --source clean --no-constraints --memory-limit 12GB
+      - name: Upload to the processed dataset
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python processing/upload_processed_data.py
