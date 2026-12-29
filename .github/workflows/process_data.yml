@@ -41,3 +41,7 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python processing/upload_processed_data.py
+      - name: Write status.json (freshness of the processed data)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python processing/write_status.py
