@@ -65,6 +65,34 @@ Required columns are validated; unexpected API column changes stop the run
 
 Base load: 0 duplicate IDs, 0 unreadable dates; narrative-to-complaint ID match 99.2 percent
 
+## Processed Data Workflow
+
+A second workflow, **Process CFPB data** (`.github/workflows/process_data.yml`), keeps the cleaned and analytical data up to date. It starts automatically when the **Daily CFPB update** workflow finishes successfully, and it can also be started manually from the Actions tab.
+
+**Steps of each run**
+
+1. Download the raw history, the API updates and the existing processed data from Hugging Face.
+2. Clean the recently changed months (one row per Complaint ID, standardised company names and labelled missing values).
+3. Rebuild the analytical features and company metrics for the changed months.
+4. Rebuild the DuckDB star schema (fact table and dimensions).
+5. Upload the cleaned data, features, metrics and model tables to the processed dataset.
+6. Write `status.json` with the run time, the newest complaint date and the row counts.
+
+If a step fails, the run stops before anything is uploaded, so the published data stays consistent. Runs are re-runnable: processing the same data twice gives the same result.
+
+**Scripts** (`processing/` folder)
+
+| File | Purpose |
+|---|---|
+| `download_inputs.py` | Downloads the required raw and processed files from Hugging Face. |
+| `clean_complaints.py` | Cleans the complaint records and writes monthly Parquet files. |
+| `build_features.py` | Creates analytical features and company metric tables. |
+| `build_dimensional_model.py` | Builds the DuckDB star schema. |
+| `upload_processed_data.py` | Publishes the processed tables to Hugging Face. |
+| `write_status.py` | Writes `status.json` with run details and row counts. |
+
+**Processed dataset:** [Uma0727/cfpb-complaints-processed](https://huggingface.co/datasets/Uma0727/cfpb-complaints-processed)
+
 # Known limitations
 Provisional recent data: The latest ~2 weeks are incomplete and rise as CFPB publishes. Dashboards should label them provisional.
 
